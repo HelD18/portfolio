@@ -192,6 +192,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.shot{position:relative;display:block;margin:-28px -28px 6px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;opacity:.85;transition:transform .6s,opacity .3s;display:block}
+.shot span{position:absolute;right:14px;bottom:14px;font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:999px;background:rgba(6,8,26,.8);border:1px solid var(--line-2);color:var(--ink);opacity:0;transform:translateY(6px);transition:all .3s}
+.real:hover .shot img{transform:scale(1.04);opacity:1}
+.real:hover .shot span{opacity:1;transform:none}
+.doc-link{align-self:flex-start;font-family:var(--mono);font-size:12px;color:var(--gold-2);text-decoration:none;border-bottom:1px solid var(--gold-3);padding-bottom:2px}
+.doc-link:hover{color:var(--ink);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -311,13 +319,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="skill reveal">
         <div class="ico">[ systèmes ]</div>
         <h3>Windows Server</h3>
-        <div class="tags"><span class="tag">Windows Server 2025</span><span class="tag">Gestion des disques</span><span class="tag">NTFS / FAT32</span><span class="tag">RAID 0, 1, 5</span><span class="tag">EFS</span></div>
+        <div class="tags"><span class="tag">Windows Server 2025</span><span class="tag">Gestion des disques</span><span class="tag">NTFS / FAT32</span><span class="tag">RAID 0, 1, 5</span><span class="tag">EFS &amp; agent de récupération</span><span class="tag">Volumes dynamiques</span></div>
         <p class="lvl">TP en VM sous VirtualBox</p>
       </div>
       <div class="skill reveal">
         <div class="ico">[ réseaux ]</div>
         <h3>Réseaux &amp; services</h3>
-        <div class="tags"><span class="tag">Adressage IP</span><span class="tag">Sous-réseaux / CIDR</span><span class="tag">DHCP</span><span class="tag">ARP, TCP, UDP</span><span class="tag">DNS, HTTP, SMTP</span></div>
+        <div class="tags"><span class="tag">Adressage IP</span><span class="tag">Sous-réseaux / CIDR</span><span class="tag">DHCP</span><span class="tag">ICMP, ARP</span><span class="tag">Wireshark</span><span class="tag">TCP, UDP</span><span class="tag">DNS, HTTP, SMTP</span></div>
         <p class="lvl">TP et TD de 1re année</p>
       </div>
       <div class="skill reveal">
@@ -355,12 +363,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="sec-num">03 / Réalisations</div>
       <div>
         <h2>Réalisations <em>en formation</em></h2>
-        <p>Les travaux de mon tableau de synthèse (épreuve E5), avec les compétences du référentiel BTS SIO mises en œuvre. Filtrez par compétence.</p>
+        <p>Mes travaux de 1re année, avec les compétences du référentiel BTS SIO mises en œuvre. Les comptes rendus complets, avec captures d'écran, s'ouvrent en PDF. Filtrez par compétence.</p>
       </div>
     </div>
 
     <div class="filters" id="filters">
-      <button class="f on" data-f="all">Toutes (11)</button>
+      <button class="f on" data-f="all">Toutes (13)</button>
       <button class="f" data-f="C">Patrimoine informatique</button>
       <button class="f" data-f="D">Incidents &amp; assistance</button>
       <button class="f" data-f="E">Présence en ligne</button>
@@ -473,14 +481,16 @@ const COMPS = {
   H:"Organiser son développement pro"
 };
 const REALS = [
-  {t:"Projet annuel GestMat", cat:["dev","Projet"], d:"Application de gestion du prêt de matériel du lycée en binôme SLAM/SISR : cahier des charges v2.0 et présentation de cadrage.", c:"FG"},
-  {t:"Gestion des disques sous Windows Server 2025", cat:["sys","Système"], d:"VM sous VirtualBox avec cinq disques : initialisation, création de volumes NTFS et FAT32, comparaison des systèmes de fichiers.", c:"CG"},
-  {t:"Chiffrement des données avec EFS", cat:["sys","Système"], d:"Création d'utilisateurs, chiffrement de fichiers, tests d'accès, copie vers un volume FAT32 et mise en place d'un agent de récupération.", c:"CG"},
-  {t:"Montages de disques en RAID 0, 1 et 5", cat:["sys","Système"], d:"Création des trois types de RAID sous Windows Server, simulation de pannes et rédaction d'une procédure de réparation du RAID 5.", c:"CG"},
-  {t:"Serveur DHCP sous Windows Server", cat:["net","Réseau"], d:"Installation du rôle, création de l'étendue DHCP-LAN (192.168.10.100 à .200) et validation sur un client Windows.", c:"DG"},
+  {t:"Gestion des disques sous Windows Server 2025", cat:["sys","Système"], img:"img/disques.jpg", pdf:"docs/Atelier_Gestion_Disques.pdf", d:"VM VirtualBox avec cinq disques de 2 Go : volumes NTFS et FAT32, extension et réduction de volumes, disque dynamique, volume agrégé par bandes, compression NTFS (BMP vs JPG) et volume monté dans un dossier.", c:"CG"},
+  {t:"Chiffrement des données avec EFS", cat:["sys","Sécurité"], img:"img/efs.jpg", pdf:"docs/Atelier_EFS.pdf", d:"Utilisateurs Jean, Victor et Henri, chiffrement et partage fichier par fichier, export de certificat, copie vers FAT32, puis création d'un agent de récupération EFS (cipher /r, secpol.msc).", c:"CG"},
+  {t:"Montages de disques en RAID 0, 1 et 5", cat:["sys","Système"], img:"img/raid.jpg", pdf:"docs/TD_RAID.pdf", d:"Création des trois types de RAID sous Windows Server, calcul des capacités et des taux d'utilisation, simulation de pannes d'un puis de deux disques et comparaison des niveaux de RAID.", c:"CG"},
+  {t:"Procédure de réparation d'un RAID 5", cat:["sys","Procédure"], img:"img/raid5.jpg", pdf:"docs/Procedure_Reparation_RAID5.pdf", d:"Procédure professionnelle en 9 étapes : constater la panne, ajouter et initialiser un disque de remplacement, réparer le volume et vérifier que les données sont intactes.", c:"CDG"},
+  {t:"Serveur DHCP sous Windows Server", cat:["net","Réseau"], img:"img/dhcp.jpg", pdf:"docs/TP_DHCP_Windows_Server.pdf", d:"IP fixe du serveur, installation du rôle DHCP, étendue DHCP-LAN (192.168.10.100 à .200), test sur un client Windows et questions sur les baux et l'APIPA.", c:"DG"},
+  {t:"Communication entre matériels : ICMP et ARP", cat:["net","Réseau"], img:"img/icmp.jpg", pdf:"docs/Atelier_Communication_ICMP_ARP.pdf", d:"Deux VM en réseau interne, capture Wireshark d'un ping (Echo Request / Reply) et analyse des trames ARP (requête en broadcast, réponse, table ARP).", c:"DG"},
   {t:"Analyse de trames réseau", cat:["net","Réseau"], d:"Lecture de 36 trames hexadécimales : ARP, TCP, UDP, DHCP, DNS, HTTP et SMTP.", c:"D"},
   {t:"Adressage IP et sous-réseaux", cat:["net","Réseau"], d:"Calcul de masques, découpage de réseaux /24 et /16 et plan d'adressage complet d'une PME.", c:"C"},
   {t:"Bases de données en SQL (LDD)", cat:["dev","Données"], d:"Création des bases « Location matérielle » et « Gestion d'une Université » : tables, clés et contraintes.", c:"DG"},
+  {t:"Projet annuel GestMat", cat:["dev","Projet"], d:"Application de gestion du prêt de matériel du lycée en binôme SLAM/SISR : cahier des charges v2.0 et présentation de cadrage.", c:"FG"},
   {t:"Site web de cours en groupe", cat:["dev","Web"], d:"Site HTML/CSS réalisé à quatre : pages Accueil, École, Groupe et Cours, avec une feuille de style commune.", c:"EF"},
   {t:"Présentation d'un métier de la cybersécurité", cat:["pro","Pro"], d:"Oral d'anglais avec diaporama sur mon projet professionnel dans la cybersécurité.", c:"H"},
   {t:"Recherche de stage et identité professionnelle", cat:["pro","Pro"], d:"CV Europass, lettres de motivation ciblées, candidatures et entretiens pour mon stage de 1re année.", c:"H"}
@@ -488,10 +498,12 @@ const REALS = [
 
 const grid = document.getElementById('reals');
 grid.innerHTML = REALS.map((r,i)=>`
-  <article class="real reveal" data-c="${r.c}">
+  <article class="real reveal${r.img?' has-doc':''}" data-c="${r.c}">
+    ${r.img?`<a class="shot" href="${r.pdf}" target="_blank" rel="noopener"><img src="${r.img}" alt="Capture : ${r.t}" loading="lazy"><span>Ouvrir le compte rendu ↗</span></a>`:''}
     <div class="real-top"><span class="real-n">${String(i+1).padStart(2,'0')}</span><span class="cat ${r.cat[0]}">${r.cat[1]}</span></div>
     <h3>${r.t}</h3>
     <p>${r.d}</p>
+    ${r.pdf?`<a class="doc-link" href="${r.pdf}" target="_blank" rel="noopener">Compte rendu PDF ↗</a>`:''}
     <div class="comps">${[...r.c].map(k=>`<span class="comp">${COMPS[k]}</span>`).join('')}</div>
   </article>`).join('');
 
