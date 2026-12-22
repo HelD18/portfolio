@@ -363,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="sec-num">03 / Réalisations</div>
       <div>
         <h2>Réalisations <em>en formation</em></h2>
-        <p>Mes travaux de 1re année, avec les compétences du référentiel BTS SIO mises en œuvre. Les comptes rendus complets, avec captures d'écran, s'ouvrent en PDF. Filtrez par compétence.</p>
+        <p>Mes travaux de 1re année, avec les compétences du référentiel BTS SIO mises en œuvre. Cliquez sur un devoir pour lire le compte rendu complet, page par page. Filtrez par compétence.</p>
       </div>
     </div>
 
@@ -481,12 +481,12 @@ const COMPS = {
   H:"Organiser son développement pro"
 };
 const REALS = [
-  {t:"Gestion des disques sous Windows Server 2025", cat:["sys","Système"], img:"img/disques.jpg", pdf:"docs/Atelier_Gestion_Disques.pdf", d:"VM VirtualBox avec cinq disques de 2 Go : volumes NTFS et FAT32, extension et réduction de volumes, disque dynamique, volume agrégé par bandes, compression NTFS (BMP vs JPG) et volume monté dans un dossier.", c:"CG"},
-  {t:"Chiffrement des données avec EFS", cat:["sys","Sécurité"], img:"img/efs.jpg", pdf:"docs/Atelier_EFS.pdf", d:"Utilisateurs Jean, Victor et Henri, chiffrement et partage fichier par fichier, export de certificat, copie vers FAT32, puis création d'un agent de récupération EFS (cipher /r, secpol.msc).", c:"CG"},
-  {t:"Montages de disques en RAID 0, 1 et 5", cat:["sys","Système"], img:"img/raid.jpg", pdf:"docs/TD_RAID.pdf", d:"Création des trois types de RAID sous Windows Server, calcul des capacités et des taux d'utilisation, simulation de pannes d'un puis de deux disques et comparaison des niveaux de RAID.", c:"CG"},
-  {t:"Procédure de réparation d'un RAID 5", cat:["sys","Procédure"], img:"img/raid5.jpg", pdf:"docs/Procedure_Reparation_RAID5.pdf", d:"Procédure professionnelle en 9 étapes : constater la panne, ajouter et initialiser un disque de remplacement, réparer le volume et vérifier que les données sont intactes.", c:"CDG"},
-  {t:"Serveur DHCP sous Windows Server", cat:["net","Réseau"], img:"img/dhcp.jpg", pdf:"docs/TP_DHCP_Windows_Server.pdf", d:"IP fixe du serveur, installation du rôle DHCP, étendue DHCP-LAN (192.168.10.100 à .200), test sur un client Windows et questions sur les baux et l'APIPA.", c:"DG"},
-  {t:"Communication entre matériels : ICMP et ARP", cat:["net","Réseau"], img:"img/icmp.jpg", pdf:"docs/Atelier_Communication_ICMP_ARP.pdf", d:"Deux VM en réseau interne, capture Wireshark d'un ping (Echo Request / Reply) et analyse des trames ARP (requête en broadcast, réponse, table ARP).", c:"DG"},
+  {t:"Gestion des disques sous Windows Server 2025", cat:["sys","Système"], img:"t-disques.jpg", page:"devoir.html?d=disques", d:"VM VirtualBox avec cinq disques de 2 Go : volumes NTFS et FAT32, extension et réduction de volumes, disque dynamique, volume agrégé par bandes, compression NTFS (BMP vs JPG) et volume monté dans un dossier.", c:"CG"},
+  {t:"Chiffrement des données avec EFS", cat:["sys","Sécurité"], img:"t-efs.jpg", page:"devoir.html?d=efs", d:"Utilisateurs Jean, Victor et Henri, chiffrement et partage fichier par fichier, export de certificat, copie vers FAT32, puis création d'un agent de récupération EFS (cipher /r, secpol.msc).", c:"CG"},
+  {t:"Montages de disques en RAID 0, 1 et 5", cat:["sys","Système"], img:"t-raid.jpg", page:"devoir.html?d=raid", d:"Création des trois types de RAID sous Windows Server, calcul des capacités et des taux d'utilisation, simulation de pannes d'un puis de deux disques et comparaison des niveaux de RAID.", c:"CG"},
+  {t:"Procédure de réparation d'un RAID 5", cat:["sys","Procédure"], img:"t-raid5.jpg", page:"devoir.html?d=raid5", d:"Procédure professionnelle en 9 étapes : constater la panne, ajouter et initialiser un disque de remplacement, réparer le volume et vérifier que les données sont intactes.", c:"CDG"},
+  {t:"Serveur DHCP sous Windows Server", cat:["net","Réseau"], img:"t-dhcp.jpg", page:"devoir.html?d=dhcp", d:"IP fixe du serveur, installation du rôle DHCP, étendue DHCP-LAN (192.168.10.100 à .200), test sur un client Windows et questions sur les baux et l'APIPA.", c:"DG"},
+  {t:"Communication entre matériels : ICMP et ARP", cat:["net","Réseau"], img:"t-icmp.jpg", page:"devoir.html?d=icmp", d:"Deux VM en réseau interne, capture Wireshark d'un ping (Echo Request / Reply) et analyse des trames ARP (requête en broadcast, réponse, table ARP).", c:"DG"},
   {t:"Analyse de trames réseau", cat:["net","Réseau"], d:"Lecture de 36 trames hexadécimales : ARP, TCP, UDP, DHCP, DNS, HTTP et SMTP.", c:"D"},
   {t:"Adressage IP et sous-réseaux", cat:["net","Réseau"], d:"Calcul de masques, découpage de réseaux /24 et /16 et plan d'adressage complet d'une PME.", c:"C"},
   {t:"Bases de données en SQL (LDD)", cat:["dev","Données"], d:"Création des bases « Location matérielle » et « Gestion d'une Université » : tables, clés et contraintes.", c:"DG"},
@@ -499,11 +499,11 @@ const REALS = [
 const grid = document.getElementById('reals');
 grid.innerHTML = REALS.map((r,i)=>`
   <article class="real reveal${r.img?' has-doc':''}" data-c="${r.c}">
-    ${r.img?`<a class="shot" href="${r.pdf}" target="_blank" rel="noopener"><img src="${r.img}" alt="Capture : ${r.t}" loading="lazy"><span>Ouvrir le compte rendu ↗</span></a>`:''}
+    ${r.img?`<a class="shot" href="${r.page}"><img src="${r.img}" alt="Capture : ${r.t}" loading="lazy" draggable="false"><span>Voir le devoir →</span></a>`:''}
     <div class="real-top"><span class="real-n">${String(i+1).padStart(2,'0')}</span><span class="cat ${r.cat[0]}">${r.cat[1]}</span></div>
     <h3>${r.t}</h3>
     <p>${r.d}</p>
-    ${r.pdf?`<a class="doc-link" href="${r.pdf}" target="_blank" rel="noopener">Compte rendu PDF ↗</a>`:''}
+    ${r.page?`<a class="doc-link" href="${r.page}">Voir le devoir →</a>`:''}
     <div class="comps">${[...r.c].map(k=>`<span class="comp">${COMPS[k]}</span>`).join('')}</div>
   </article>`).join('');
 

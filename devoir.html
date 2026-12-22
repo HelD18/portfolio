@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devoir — Helder Dias Barroco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06081a; --bg-2:#0a0d22; --card:#0d1128; --card-2:#121735;
+  --ink:#eef1fb; --ink-2:#a7aec8; --ink-3:#6a7192;
+  --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+  --gold:#8f9bff; --gold-2:#c9d0ff; --gold-3:#5563c9; --gold-soft:rgba(143,155,255,.12);
+  --grad:linear-gradient(135deg,#d8b4fe 0%,#8f9bff 45%,#22d3ee 100%);
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Manrope',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 85% -10%,rgba(143,155,255,.13),transparent 60%)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative}
+header{position:sticky;top:0;z-index:40;background:rgba(6,8,26,.75);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
+.logo-box{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-3);display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:var(--gold-2);font-style:italic}
+.back{font-size:14px;text-decoration:none;color:var(--ink-2);padding:9px 16px;border:1px solid var(--line-2);border-radius:999px;transition:all .2s;white-space:nowrap}
+.back:hover{color:var(--ink);border-color:var(--gold-3)}
+
+.head{padding:64px 0 40px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap}
+.kicker span+span::before{content:"·";margin-right:12px;color:var(--ink-3)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.015em;max-width:900px}
+h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.info{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-bottom:40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.box h2{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.box p{color:var(--ink-2);font-size:16px}
+.box ul{list-style:none}
+.box li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:12px}
+.box li:last-child{border:none}
+.box li::before{content:"✦";color:var(--gold);font-size:11px;padding-top:5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2)}
+.comp{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--gold-soft);color:var(--gold-2);font-weight:500}
+.side h2:not(:first-child){margin-top:22px}
+@media(max-width:860px){.info{grid-template-columns:1fr}}
+
+/* VIEWER */
+.viewer{position:relative;background:#03040c;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.bar .title{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrls{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;min-width:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn:hover:not(:disabled){border-color:var(--gold);background:var(--gold-soft)}
+.btn:disabled{opacity:.3;cursor:default}
+.btn svg{width:16px;height:16px}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink-2);min-width:64px;text-align:center}
+.stage{position:relative;height:min(78vh,900px);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;touch-action:pan-y}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px -20px rgba(0,0,0,.8);pointer-events:none;transition:opacity .25s,transform .25s}
+.stage img.fade{opacity:0;transform:scale(.985)}
+.shield{position:absolute;inset:0;z-index:2}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:rgba(6,8,26,.7);backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:all .2s}
+.arrow:hover:not(:disabled){border-color:var(--gold);background:rgba(143,155,255,.2)}
+.arrow:disabled{opacity:0;pointer-events:none}
+.arrow.l{left:16px}.arrow.r{right:16px}
+.arrow svg{width:20px;height:20px}
+.progress{height:2px;background:var(--line)}
+.progress i{display:block;height:100%;background:var(--grad);transition:width .3s}
+.thumbs{display:flex;gap:10px;padding:14px 16px;overflow-x:auto;background:var(--bg-2);border-top:1px solid var(--line);scrollbar-width:thin}
+.thumbs button{flex:0 0 auto;width:62px;aspect-ratio:1/1.414;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:#000;cursor:pointer;opacity:.5;transition:all .2s;position:relative}
+.thumbs button img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.thumbs button span{position:absolute;bottom:2px;right:4px;font-family:var(--mono);font-size:9px;color:#fff;text-shadow:0 0 4px #000}
+.thumbs button:hover{opacity:.85}
+.thumbs button.on{opacity:1;border-color:var(--gold)}
+.hint{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-align:center;padding:14px 0 0}
+.viewer:fullscreen{border-radius:0;border:none;display:flex;flex-direction:column}
+.viewer:fullscreen .stage{flex:1;height:auto}
+.viewer:-webkit-full-screen{border-radius:0;border:none;display:flex;flex-direction:column;width:100%;height:100%}
+.viewer:-webkit-full-screen .stage{flex:1;height:auto}
+@media(max-width:600px){.stage{height:70vh;padding:10px}.arrow{width:40px;height:40px}.arrow.l{left:8px}.arrow.r{right:8px}.btn .lbl{display:none}}
+
+.others{padding:72px 0 40px}
+.others h2{font-family:var(--serif);font-weight:400;font-size:36px;margin-bottom:20px}
+.others h2 em{font-style:italic;color:var(--gold-2)}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.oc{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:all .3s}
+.oc:hover{border-color:rgba(143,155,255,.35);transform:translateY(-3px)}
+.oc img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;display:block;opacity:.8;pointer-events:none}
+.oc div{padding:14px 16px}
+.oc span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.oc h3{font-size:15px;font-weight:600;margin-top:4px}
+@media(max-width:860px){.og{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.og{grid-template-columns:1fr}}
+footer{padding:32px 0;font-family:var(--mono);font-size:11px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:600px){.lname{display:none}}
+.notfound{padding:120px 0;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="index.html" class="logo"><span class="logo-box">H</span><span class="lname">Helder Dias Barroco</span></a>
+  <a href="index.html#realisations" class="back">← <span class="lname">Toutes les </span>réalisations</a>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<footer><div class="wrap">© 2026 Helder Dias Barroco — Portfolio BTS SIO · IRIS Paris</div></footer>
+
+<script>
+const COMPS={C:"Gérer le patrimoine informatique",D:"Répondre aux incidents et demandes",G:"Mettre à disposition un service"};
+const DEVOIRS={
+  disques:{
+    t:"Atelier <em>Gestion des disques</em>", plain:"Atelier Gestion des disques", cat:"Système", pages:29,
+    intro:"Cet atelier consistait à préparer et administrer le stockage d'un serveur Windows Server 2025. Sur une machine virtuelle VirtualBox équipée de cinq disques de 2 Go, j'ai répondu à 39 questions en créant, modifiant et comparant différents types de volumes, en illustrant chaque étape par une capture d'écran.",
+    done:["Initialisation des disques en GPT et création de volumes NTFS et FAT32","Comparaison NTFS / FAT32 : compression, chiffrement, limites","Extension d'un volume (conversion en disque dynamique) et réduction d'un volume","Création d'un volume agrégé par bandes (équivalent RAID 0) sur quatre disques","Test de la compression NTFS sur une image BMP et une image JPG","Montage d'un volume dans un dossier NTFS et analyse de l'allocation dynamique"],
+    tools:["Windows Server 2025","VirtualBox","Gestion des disques","Explorateur de fichiers"], c:"CG"},
+  efs:{
+    t:"Atelier <em>EFS</em> — chiffrement", plain:"Atelier EFS", cat:"Sécurité", pages:14,
+    intro:"Cet atelier portait sur l'étude d'un protocole de chiffrement : EFS (Encrypting File System), intégré à NTFS. L'objectif était de comprendre comment Windows protège les fichiers de chaque utilisateur, comment partager un fichier chiffré et comment garder la main sur les données grâce à un agent de récupération.",
+    done:["Explication du fonctionnement d'EFS : clé FEK, certificat et clé privée","Création des utilisateurs Jean, Victor et Henri et tests d'accès croisés","Partage d'un fichier chiffré précis et export / import d'un certificat","Copie de fichiers chiffrés vers un volume FAT32","Création de l'agent de récupération Damien (cipher /r, secpol.msc, gpupdate)","Analyse personnelle : intérêts et limites d'EFS en entreprise"],
+    tools:["Windows Server","EFS / NTFS","cipher","secpol.msc","Gestion de l'ordinateur"], c:"CG"},
+  raid:{
+    t:"TD <em>Montages RAID</em> 0, 1 et 5", plain:"TD RAID 0, 1 et 5", cat:"Système", pages:15,
+    intro:"Ce TD consistait à mettre en place les trois principaux niveaux de RAID logiciel sous Windows Server, puis à simuler des pannes de disques pour observer le comportement de chaque montage. Les réponses aux questions A à Z sont rédigées et appuyées par des captures.",
+    done:["RAID 0 (agrégat par bandes) : capacité, répartition des données, perte totale après une panne","RAID 1 (miroir) : capacité utile de 50 %, fonctionnement avec un seul disque","RAID 5 : capacité (n − 1) disques, mode dégradé après une panne","Simulation de la perte de deux disques en RAID 5 et échec du volume","Calcul des taux d'utilisation et analyse des fichiers .vdi dynamiques","Comparaison finale des trois niveaux de RAID"],
+    tools:["Windows Server","VirtualBox","Gestion des disques","Disques dynamiques"], c:"CG"},
+  raid5:{
+    t:"Procédure de <em>réparation RAID 5</em>", plain:"Procédure de réparation RAID 5", cat:"Procédure", pages:9,
+    intro:"Ce devoir consistait à rédiger une procédure professionnelle, sur un modèle fourni, pour remplacer un disque défaillant dans un volume RAID 5 sous Windows Server 2025. La procédure doit pouvoir être suivie par un autre technicien, étape par étape.",
+    done:["Constat de la panne : volume en « Échec de la redondance », disque manquant","Ajout d'un disque de remplacement dans VirtualBox et initialisation","Réparation du volume RAID 5 et conversion en disque dynamique","Vérification : volume de nouveau sain et données intactes","Mise en forme avec table des matières, figures et encadrés d'avertissement"],
+    tools:["Windows Server 2025","VirtualBox","Gestion des disques"], c:"CDG"},
+  dhcp:{
+    t:"TP <em>Serveur DHCP</em> Windows Server", plain:"TP Serveur DHCP", cat:"Réseau", pages:9,
+    intro:"Ce TP consistait à installer et configurer un serveur DHCP sous Windows Server, uniquement avec l'interface graphique, afin qu'un poste client Windows reçoive automatiquement son adresse IP. Il se termine par des questions de compréhension sur le fonctionnement du service.",
+    done:["Préparation d'un réseau virtuel isolé entre le serveur et le client","Configuration d'une adresse IP fixe sur le serveur (192.168.10.1)","Installation du rôle DHCP et création de l'étendue DHCP-LAN (192.168.10.100 à .200)","Configuration du client en adressage automatique et test (ipconfig)","Vérification des baux attribués dans la console DHCP","Questions : rôle du DHCP, étendue, adresse APIPA 169.254.x.x"],
+    tools:["Windows Server","Rôle DHCP","Windows 10/11","ipconfig"], c:"DG"},
+  icmp:{
+    t:"Communication entre matériels : <em>ICMP &amp; ARP</em>", plain:"Atelier ICMP et ARP", cat:"Réseau", pages:7,
+    intro:"Cet atelier consistait à étudier deux protocoles essentiels à la communication sur un réseau local : ICMP, utilisé par la commande ping, et ARP, qui fait le lien entre adresse IP et adresse MAC. Les échanges ont été capturés et analysés avec Wireshark entre deux machines virtuelles.",
+    done:["Explication du rôle et du fonctionnement d'ICMP","Mise en réseau interne de deux VM (192.168.1.10 et 192.168.1.20)","Capture d'un ping dans Wireshark : Echo Request (type 8) et Echo Reply","Explication d'ARP et des commandes arp -a, arp -d, arp -s","Analyse d'une trame ARP : requête en broadcast et réponse"],
+    tools:["Wireshark","VirtualBox","Windows 10/11","ping","arp"], c:"DG"}
+};
+const ORDER=["disques","efs","raid","raid5","dhcp","icmp"];
+const key=new URLSearchParams(location.search).get('d');
+const D=DEVOIRS[key];
+const app=document.getElementById('app');
+const pad=n=>String(n).padStart(2,'0');
+const src=(k,n)=>`${k}-${pad(n)}.jpg`;
+const ico={l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>',fs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>'};
+
+if(!D){
+  app.innerHTML='<div class="notfound"><h1>Devoir introuvable</h1><p style="color:var(--ink-2);margin-top:16px"><a href="index.html#realisations">Retour aux réalisations</a></p></div>';
+}else{
+  document.title=D.plain+' — Helder Dias Barroco';
+  app.innerHTML=`
+  <section class="head">
+    <div class="kicker"><span>${D.cat}</span><span>BTS SIO 1re année</span><span>${D.pages} pages</span></div>
+    <h1>${D.t}</h1>
+  </section>
+  <section class="info">
+    <div class="box">
+      <h2>En quoi consistait le devoir</h2>
+      <p>${D.intro}</p>
+      <h2 style="margin-top:24px">Ce que j'ai réalisé</h2>
+      <ul>${D.done.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="box side">
+      <h2>Outils</h2>
+      <div class="tags">${D.tools.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      <h2>Compétences BTS SIO</h2>
+      <div class="tags">${[...D.c].map(k=>`<span class="comp">${COMPS[k]}</span>`).join('')}</div>
+    </div>
+  </section>
+  <section class="viewer" id="viewer">
+    <div class="bar">
+      <span class="title">${D.plain} — compte rendu</span>
+      <div class="ctrls">
+        <button class="btn" id="prev" aria-label="Page précédente">${ico.l}</button>
+        <span class="count" id="count"></span>
+        <button class="btn" id="next" aria-label="Page suivante">${ico.r}</button>
+        <button class="btn" id="fs" aria-label="Plein écran">${ico.fs}<span class="lbl">Plein écran</span></button>
+      </div>
+    </div>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="stage" id="stage">
+      <img id="page" alt="" draggable="false">
+      <div class="shield"></div>
+      <button class="arrow l" id="al" aria-label="Page précédente">${ico.l}</button>
+      <button class="arrow r" id="ar" aria-label="Page suivante">${ico.r}</button>
+    </div>
+    <div class="thumbs" id="thumbs">${Array.from({length:D.pages},(_,i)=>`<button data-i="${i+1}" aria-label="Page ${i+1}"><img src="${src(key,i+1)}" alt="" loading="lazy" draggable="false"><span>${i+1}</span></button>`).join('')}</div>
+  </section>
+  <p class="hint">← → pour changer de page · glisser sur mobile · F pour le plein écran</p>
+  <section class="others">
+    <h2>Autres <em>devoirs</em></h2>
+    <div class="og">${ORDER.filter(k=>k!==key).map(k=>`<a class="oc" href="devoir.html?d=${k}"><img src="t-${k}.jpg" alt="" draggable="false"><div><span>${DEVOIRS[k].cat}</span><h3>${DEVOIRS[k].plain}</h3></div></a>`).join('')}</div>
+  </section>`;
+
+  let cur=1;
+  const img=document.getElementById('page'),count=document.getElementById('count'),prog=document.getElementById('prog');
+  const btns=[...document.querySelectorAll('#thumbs button')];
+  const prev=[document.getElementById('prev'),document.getElementById('al')],next=[document.getElementById('next'),document.getElementById('ar')];
+  function go(n,instant){
+    n=Math.max(1,Math.min(D.pages,n));
+    cur=n;
+    const set=()=>{img.src=src(key,n);img.alt=`${D.plain}, page ${n}`;img.onload=()=>img.classList.remove('fade');};
+    if(instant){set();}else{img.classList.add('fade');setTimeout(set,150);}
+    count.textContent=`${n} / ${D.pages}`;
+    prog.style.width=(n/D.pages*100)+'%';
+    prev.forEach(b=>b.disabled=n===1);next.forEach(b=>b.disabled=n===D.pages);
+    btns.forEach(b=>b.classList.toggle('on',+b.dataset.i===n));
+    const on=btns[n-1],tb=document.getElementById('thumbs');if(on)tb.scrollTo({left:on.offsetLeft-tb.clientWidth/2+on.clientWidth/2,behavior:instant?'auto':'smooth'});
+    if(n<D.pages){const p=new Image();p.src=src(key,n+1);}
+  }
+  prev.forEach(b=>b.onclick=()=>go(cur-1));
+  next.forEach(b=>b.onclick=()=>go(cur+1));
+  btns.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  const viewer=document.getElementById('viewer');
+  function toggleFs(){
+    const el=viewer;
+    if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+    else{(el.requestFullscreen||el.webkitRequestFullscreen).call(el);}
+  }
+  document.getElementById('fs').onclick=toggleFs;
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft')go(cur-1);
+    else if(e.key==='ArrowRight')go(cur+1);
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  let x0=null;
+  const stage=document.getElementById('stage');
+  stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));x0=null;});
+  go(1,true);
+}
+// Pas de clic droit ni de glisser-déposer sur les pages du devoir
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.viewer,.oc'))e.preventDefault();});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p'].includes(e.key.toLowerCase()))e.preventDefault();});
+</script>
+</body>
+</html>
